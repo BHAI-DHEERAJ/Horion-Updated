@@ -69,9 +69,9 @@ private:
 public:
 	int selectedHotbarSlot;  //0x0010
 private:
-	char pad_0x0014[0x9C];  //0x0014
+	char pad_0x0014[0xA4];  //0x0014
 public:
-	C_Inventory* inventory;  //0x00B0
+	C_Inventory* inventory;  //0x00B8
 };
 
 //Im not sure exactly where these unknown's go but the funcs we use work.

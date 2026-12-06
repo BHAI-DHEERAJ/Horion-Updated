@@ -29,20 +29,17 @@ class C_BlockSource;
 
 class C_BlockLegacy {
 public:
-	uintptr_t** Vtable;         //0x0000
-	class TextHolder tileName;  //0x0008
+	uintptr_t** Vtable;          // 0x0000
+	class TextHolder tileName;   // 0x0008
+	class C_Material* material;  // 0x0028
 private:
-	char pad_0028[8];  //0x0028
+	char pad_0030[0xB8];
 public:
-	class TextHolder name;  //0x0030
+	class TextHolder name;       // 0x00E8
 private:
-	char pad_0050[136];  //0x0050
+	char pad_0108[0x76];
 public:
-	class C_Material* material;  //0x00D8
-private:
-	char pad_00E0[108];  //0x00E0
-public:
-	short blockId;  //0x014C
+	short blockId;              // 0x017E
 
 	int liquidGetDepth(C_BlockSource*, const vec3_ti* pos);
 	void liquidGetFlow(vec3_t* flowOut, C_BlockSource*, const vec3_ti* pos);
@@ -55,10 +52,10 @@ public:
 	uint8_t data; // 0x8
 
 private:
-	char pad[0x7];
+	char pad[0x5F];
 
 public:
-	C_BlockLegacy* blockLegacy; // 0x10
+	C_BlockLegacy* blockLegacy; // 0x68
 
 	inline C_BlockLegacy* toLegacy() { return blockLegacy; }
 

@@ -65,8 +65,8 @@ void C_ItemStack::reinit(C_Item &item, int count, int itemData) {
 }
 int C_ItemStack::getEnchantValue(int enchantId) {
 	using getEnchantsLevel_t = int(__fastcall *)(int, C_ItemStack *);
-	static getEnchantsLevel_t getEnchantsLevel = reinterpret_cast<getEnchantsLevel_t>(FindSignature("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B F2 0F B6 D9 33 FF 48 8B CA E8 ? ? ? ?"));
-	return getEnchantsLevel(enchantId, this);
+	static getEnchantsLevel_t getEnchantsLevel = reinterpret_cast<getEnchantsLevel_t>(FindSignature("56 57 53 48 81 EC ? ? ? ? 89 CB 48 8B 4A ? 31 F6"));
+	return getEnchantsLevel ? getEnchantsLevel(enchantId, this) : 0;
 }
 void C_ItemStack::setVtable(void) {
 	static uintptr_t sigOffset = FindSignature("48 8D 05 ? ? ? ? C7 05 ? ? ? ? ? ? ? ? 48 8D 0D ? ? ? ? 48 89 05 ? ? ? ? C6 05 ? ? ? ? ? 48 83 C4");
