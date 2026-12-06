@@ -20,7 +20,7 @@ jobs:
       - name: Build Release x64
         shell: pwsh
         run: |
-          msbuild Horion.sln /m /p:Configuration=Release /p:Platform=x64 /p:OutDir=ci-output/ /fl /flp:logfile=msbuild.log\;verbosity=minimal
+          msbuild Horion.sln /m /p:Configuration=Release /p:Platform=x64 /p:OutDir=ci-output/ /fl '/flp:logfile=msbuild.log;verbosity=minimal'
           $buildExitCode = $LASTEXITCODE
           if ($buildExitCode -ne 0) {
             Get-Content msbuild.log | Where-Object { $_ -match '(?i)(fatal error|error [A-Z]+[0-9]+|MSB[0-9]+)' } | Select-Object -First 30 | ForEach-Object {
